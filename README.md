@@ -18,7 +18,7 @@ Una calculadora sencilla en la que la persona indica su uso digital habitual y o
 - De 3 a 5 consejos personalizados según la categoría que más emite.
 - Un aviso visible: los resultados son estimaciones, no mediciones.
 
-La web aplica lo que predica: pesa unos **20 KB** (sin comprimir), no usa imágenes, fuentes externas, librerías ni rastreadores, y todo el cálculo se hace en el navegador, sin servidor.
+La web aplica lo que predica: pesa unos **35 KB** (sin comprimir) y menos de la mitad transferido. No usa fotos ni vídeos (las ilustraciones e iconos son SVG escrito en el propio HTML), fuentes externas, librerías ni rastreadores, y todo el cálculo se hace en el navegador, sin servidor.
 
 ## Cómo usarla
 
@@ -86,6 +86,12 @@ Cálculo de la nube, paso a paso: `0,65 Wh/TB·h × 8.760 h / 1.000 GB = 5,69 Wh
 - Obringer, R. et al. *The overlooked environmental footprint of increasing Internet use*. Resources, Conservation & Recycling 167 (2021). DOI 10.1016/j.resconrec.2020.105389. Nota de prensa: <https://www.purdue.edu/newsroom/releases/2021/Q1/turn-off-that-camera-during-virtual-meetings,-environmental-study-says.html>
 - Agencia Europea de Medio Ambiente (EEA). *New data: CO2 emissions of new cars and vans*, 2024 (datos de 2023). <https://www.eea.europa.eu/en/newsroom/news/new-data-co2-emissions-of-new-cars-and-vans>
 - Ember / Our World in Data. *Carbon intensity of electricity* (España, 2024). <https://ourworldindata.org/grapher/carbon-intensity-electricity?country=ESP>
+
+### Citas de la web (traducción propia)
+
+- Gerry McGovern, *World Wide Waste* (2020): "Digital is physical. Digital is not green. Digital costs the Earth." Recogida en The Irish Times: <https://www.irishtimes.com/business/technology/digital-pollution-we-have-a-pandemic-of-data-and-90-of-it-is-crap-1.4328599>
+- Kate Crawford, *Atlas of AI* (Yale University Press, 2021), p. 7: la IA no es "neither artificial nor intelligent". Reseña en MIT Technology Review: <https://www.technologyreview.com/2021/04/23/1023549/kate-crawford-atlas-of-ai-review/>
+- Mike Berners-Lee, entrevista en The Guardian (2019): "When we take a small action to cut carbon, it's a message to yourself that you care about the climate emergency."
 
 ## Limitaciones
 

@@ -55,6 +55,19 @@ const textoRango = (r, dec) => {
 
 const $ = (id) => document.getElementById(id);
 
+// Icono SVG de la categoría (definido una sola vez en index.html).
+const icono = (cat) =>
+  `<svg class="icono c-${cat}" aria-hidden="true"><use href="#ic-${cat}"/></svg>`;
+
+// Muestra junto a cada deslizador su valor actual y su unidad.
+function pintarValores(form) {
+  for (const cat of Object.keys(NOMBRES)) {
+    const input = form.elements[cat];
+    const n = Number(input.value);
+    $(`v-${cat}`).textContent = `${fmt(n, Number.isInteger(n) ? 0 : 1)} ${input.dataset.unidad}`;
+  }
+}
+
 function leerEntradas(form) {
   const entradas = {};
   for (const cat of Object.keys(NOMBRES)) {
@@ -75,7 +88,7 @@ function pintarDesglose(desglose) {
   for (const [cat, r] of Object.entries(desglose)) {
     const li = document.createElement("li");
     li.innerHTML = `
-      <div class="fila"><span>${NOMBRES[cat]}</span><span class="dato">${textoRango(r)} g</span></div>
+      <div class="fila">${icono(cat)}<span class="nombre">${NOMBRES[cat]}</span><span class="dato">${textoRango(r)} g</span></div>
       <div class="barra" aria-hidden="true">
         <span class="tramo-max" style="width:${(r.max / escala) * 100}%"></span>
         <span class="tramo-min" style="width:${(r.min / escala) * 100}%"></span>
@@ -104,13 +117,14 @@ function pintarConsejos(desglose) {
 
   for (const [cat, texto] of elegidos) {
     const li = document.createElement("li");
-    li.innerHTML = `<strong>${NOMBRES[cat]}:</strong> `;
+    li.innerHTML = `<strong>${icono(cat)}${NOMBRES[cat]}</strong>`;
     li.append(texto);
     lista.append(li);
   }
 }
 
 function actualizar() {
+  pintarValores($("formulario"));
   const entradas = leerEntradas($("formulario"));
   const { desglose, total } = calcular(entradas, FACTORES);
   const año = { min: gramosDiaAKgAño(total.min), max: gramosDiaAKgAño(total.max) };

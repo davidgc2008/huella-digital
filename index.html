@@ -5,86 +5,220 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Calcula una estimación de las emisiones de CO2 de tu uso digital diario: streaming, IA, nube, correo y videollamadas.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <title>Calculadora de huella de carbono digital</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2330d158'/%3E%3Cpath d='M10 20c0-7 5-11 13-11-1 8-5 13-13 11z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/estilos.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="cabecera">
-    <h1>Calculadora de huella de carbono digital</h1>
-    <p>Estima el CO₂ que genera tu uso diario de internet y descubre cómo reducirlo.</p>
+  <!-- Iconos SVG reutilizables (sin imágenes externas) -->
+  <svg width="0" height="0" class="oculto" aria-hidden="true">
+    <symbol id="ic-streaming" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M10 8.5v5l4.5-2.5z"/></symbol>
+    <symbol id="ic-ia" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="ic-nube" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 00.6-7.95A6 6 0 006.4 9.2 4.7 4.7 0 007 18.5z"/></symbol>
+    <symbol id="ic-correo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="ic-videollamada" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></symbol>
+  </svg>
+
+  <nav class="nav" aria-label="Principal">
+    <div class="nav-interior">
+      <a href="#inicio" class="marca">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M10 20c0-7 5-11 13-11-1 8-5 13-13 11z" class="marca-hoja"/></svg>
+        Huella digital
+      </a>
+      <ul>
+        <li><a href="#por-que">Por qué importa</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero">
+    <p class="antetitulo">Calculadora de huella de carbono digital</p>
+    <h1>Lo digital también <span class="degradado">deja huella.</span></h1>
+    <p class="subtitulo">Cada vídeo, cada pregunta a una IA y cada foto en la nube consumen electricidad en algún lugar del mundo. Descubre cuánto CO₂ genera tu día a día.</p>
+    <a class="boton" href="#calculadora">Calcula tu huella</a>
+
+    <svg class="ilustracion-hero" viewBox="0 0 640 360" role="img" aria-labelledby="titulo-ilu">
+      <title id="titulo-ilu">Ilustración: la Tierra rodeada por una nube de datos, iconos de vídeo, correo e IA, y una hoja</title>
+      <defs>
+        <radialGradient id="g-tierra" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#5ee0a0"/><stop offset=".55" stop-color="#1fa971"/><stop offset="1" stop-color="#0b5e48"/>
+        </radialGradient>
+        <linearGradient id="g-orbita" x1="0" x2="1">
+          <stop offset="0" stop-color="#30d158" stop-opacity="0"/><stop offset=".5" stop-color="#0a84ff"/><stop offset="1" stop-color="#30d158" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-hoja" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#a6f3c3"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="320" cy="200" rx="270" ry="70" fill="none" stroke="url(#g-orbita)" stroke-width="2"/>
+      <circle cx="320" cy="190" r="118" fill="url(#g-tierra)"/>
+      <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5">
+        <ellipse cx="320" cy="190" rx="118" ry="40"/>
+        <ellipse cx="320" cy="190" rx="50" ry="118"/>
+        <path d="M202 190h236"/>
+      </g>
+      <path d="M268 132c20-12 46-8 58 8s4 30-14 30-22 14-40 10-24-34-4-48zM342 214c16-4 36 4 38 20s-16 26-32 20-22-36-6-40z" fill="#ffffff" fill-opacity=".22"/>
+      <path d="M352 100c34-30 92-30 122-6-10 52-62 78-122 6z" fill="url(#g-hoja)"/>
+      <path d="M356 100c40 6 78 2 112-8" stroke="#0b5e48" stroke-opacity=".5" stroke-width="2" fill="none"/>
+      <g class="flota">
+        <rect x="60" y="150" width="76" height="54" rx="12" class="caja"/>
+        <path d="M91 167v20l17-10z" fill="#0a84ff"/>
+      </g>
+      <g class="flota retraso-1">
+        <rect x="500" y="120" width="80" height="56" rx="12" class="caja"/>
+        <rect x="518" y="136" width="44" height="26" rx="4" fill="none" stroke="#ff9f0a" stroke-width="3"/>
+        <path d="M520 139l20 13 20-13" fill="none" stroke="#ff9f0a" stroke-width="3"/>
+      </g>
+      <g class="flota retraso-2">
+        <rect x="470" y="250" width="70" height="52" rx="12" class="caja"/>
+        <path d="M505 260l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#bf5af2"/>
+      </g>
+      <g class="flota retraso-1">
+        <path d="M110 286h56a20 20 0 003-39.8A30 30 0 00112 236a24 24 0 00-2 50z" class="caja"/>
+        <path d="M128 268h24M128 258h16" stroke="#0a84ff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
   </header>
 
-  <main class="contenedor">
-    <form id="formulario" class="tarjeta" novalidate>
-      <h2>Tu uso digital</h2>
-
-      <div class="campo">
-        <label for="streaming">Streaming de vídeo <span class="unidad">(horas al día)</span></label>
-        <input type="number" id="streaming" name="streaming" min="0" max="12" step="0.5" value="2" inputmode="decimal">
+  <main>
+    <section id="por-que" class="seccion">
+      <h2 class="titulo-seccion">Pequeños gestos. <span class="gris">Multiplicados por miles de millones.</span></h2>
+      <div class="datos">
+        <article class="dato-grande">
+          <span class="numero">36 g</span>
+          <p>de CO₂ por cada hora de streaming de vídeo, según la estimación central de la IEA.</p>
+        </article>
+        <article class="dato-grande">
+          <span class="numero">0,24 Wh</span>
+          <p>consume la consulta de texto típica a una IA como Gemini, según Google (2025).</p>
+        </article>
+        <article class="dato-grande">
+          <span class="numero">96 %</span>
+          <p>menos huella en una videollamada si apagas la cámara (Purdue University, 2021).</p>
+        </article>
       </div>
 
-      <div class="campo">
-        <label for="ia">Consultas a IA: chatbots, asistentes <span class="unidad">(consultas al día)</span></label>
-        <input type="number" id="ia" name="ia" min="0" max="200" step="1" value="10" inputmode="numeric">
-      </div>
-
-      <div class="campo">
-        <label for="nube">Almacenamiento en la nube <span class="unidad">(GB en total)</span></label>
-        <input type="number" id="nube" name="nube" min="0" max="2000" step="1" value="100" inputmode="numeric">
-      </div>
-
-      <div class="campo">
-        <label for="correo">Correos enviados <span class="unidad">(correos al día)</span></label>
-        <input type="number" id="correo" name="correo" min="0" max="200" step="1" value="20" inputmode="numeric">
-      </div>
-
-      <div class="campo">
-        <label for="videollamada">Videollamadas <span class="unidad">(horas a la semana)</span></label>
-        <input type="number" id="videollamada" name="videollamada" min="0" max="40" step="0.5" value="3" inputmode="decimal">
-      </div>
-
-      <button type="submit">Calcular</button>
-    </form>
-
-    <section id="resultados" class="tarjeta" aria-live="polite" aria-labelledby="titulo-resultados">
-      <h2 id="titulo-resultados">Resultados</h2>
-      <p class="aviso" role="note"><strong>Los resultados son estimaciones, no mediciones.</strong>
-        Cuando un dato es muy incierto se muestra un rango (mínimo–máximo).</p>
-
-      <div class="cifras">
-        <div class="cifra">
-          <span class="cifra-valor" id="total-dia">–</span>
-          <span class="cifra-texto">g de CO₂ al día</span>
-        </div>
-        <div class="cifra">
-          <span class="cifra-valor" id="total-año">–</span>
-          <span class="cifra-texto">kg de CO₂ al año</span>
-        </div>
-      </div>
-
-      <p id="comparacion" class="comparacion"></p>
-
-      <h3>Desglose por categoría <span class="unidad">(g CO₂ al día)</span></h3>
-      <ul id="desglose" class="desglose"></ul>
-      <p class="leyenda"><span class="muestra muestra-min"></span> mínimo
-        <span class="muestra muestra-max"></span> hasta el máximo</p>
-
-      <h3>Consejos para ti</h3>
-      <ul id="consejos" class="consejos"></ul>
+      <figure class="cita">
+        <blockquote>«Lo digital es físico. Lo digital no es verde. Lo digital le cuesta a la Tierra.»</blockquote>
+        <figcaption><strong>Gerry McGovern</strong>, <cite>World Wide Waste</cite> (2020)</figcaption>
+      </figure>
     </section>
 
-    <details class="tarjeta fuentes">
-      <summary>Factores de emisión y fuentes</summary>
-      <ul id="lista-fuentes"></ul>
-    </details>
+    <section id="calculadora" class="seccion seccion-gris">
+      <h2 class="titulo-seccion">Tu huella, <span class="degradado">en segundos.</span></h2>
+      <p class="intro-seccion">Mueve los controles. El resultado se actualiza al momento y todo se calcula en tu navegador.</p>
+
+      <div class="calculadora">
+        <form id="formulario" class="tarjeta" novalidate>
+          <h3>Tu uso digital</h3>
+
+          <div class="campo">
+            <div class="campo-cabecera">
+              <label for="streaming"><svg class="icono c-streaming" aria-hidden="true"><use href="#ic-streaming"/></svg>Streaming de vídeo</label>
+              <output for="streaming" id="v-streaming"></output>
+            </div>
+            <input type="range" id="streaming" name="streaming" min="0" max="12" step="0.5" value="2" data-unidad="h/día">
+          </div>
+
+          <div class="campo">
+            <div class="campo-cabecera">
+              <label for="ia"><svg class="icono c-ia" aria-hidden="true"><use href="#ic-ia"/></svg>Consultas a IA</label>
+              <output for="ia" id="v-ia"></output>
+            </div>
+            <input type="range" id="ia" name="ia" min="0" max="200" step="1" value="10" data-unidad="al día">
+          </div>
+
+          <div class="campo">
+            <div class="campo-cabecera">
+              <label for="nube"><svg class="icono c-nube" aria-hidden="true"><use href="#ic-nube"/></svg>Almacenamiento en la nube</label>
+              <output for="nube" id="v-nube"></output>
+            </div>
+            <input type="range" id="nube" name="nube" min="0" max="2000" step="10" value="100" data-unidad="GB">
+          </div>
+
+          <div class="campo">
+            <div class="campo-cabecera">
+              <label for="correo"><svg class="icono c-correo" aria-hidden="true"><use href="#ic-correo"/></svg>Correos enviados</label>
+              <output for="correo" id="v-correo"></output>
+            </div>
+            <input type="range" id="correo" name="correo" min="0" max="200" step="1" value="20" data-unidad="al día">
+          </div>
+
+          <div class="campo">
+            <div class="campo-cabecera">
+              <label for="videollamada"><svg class="icono c-videollamada" aria-hidden="true"><use href="#ic-videollamada"/></svg>Videollamadas</label>
+              <output for="videollamada" id="v-videollamada"></output>
+            </div>
+            <input type="range" id="videollamada" name="videollamada" min="0" max="40" step="0.5" value="3" data-unidad="h/semana">
+          </div>
+
+          <button type="submit" class="boton">Ver resultados</button>
+        </form>
+
+        <section id="resultados" class="tarjeta" aria-live="polite" aria-labelledby="titulo-resultados">
+          <h3 id="titulo-resultados">Resultados</h3>
+
+          <div class="cifras">
+            <div class="cifra">
+              <span class="cifra-valor degradado" id="total-dia">–</span>
+              <span class="cifra-texto">gramos de CO₂ al día</span>
+            </div>
+            <div class="cifra">
+              <span class="cifra-valor degradado" id="total-año">–</span>
+              <span class="cifra-texto">kilos de CO₂ al año</span>
+            </div>
+          </div>
+
+          <p id="comparacion" class="comparacion"></p>
+
+          <h4>Desglose por categoría <span class="gris">· g CO₂ al día</span></h4>
+          <ul id="desglose" class="desglose"></ul>
+          <p class="leyenda"><span class="muestra muestra-min"></span> mínimo
+            <span class="muestra muestra-max"></span> hasta el máximo</p>
+
+          <p class="aviso" role="note"><strong>Los resultados son estimaciones, no mediciones.</strong>
+            Cuando un dato es muy incierto se muestra un rango (mínimo–máximo).</p>
+        </section>
+      </div>
+
+      <div class="consejos-bloque">
+        <h3>Consejos para ti</h3>
+        <ul id="consejos" class="consejos"></ul>
+      </div>
+    </section>
+
+    <section class="seccion citas" aria-label="Citas">
+      <figure class="cita">
+        <blockquote>«La IA no es ni artificial ni inteligente.»</blockquote>
+        <figcaption><strong>Kate Crawford</strong>, <cite>Atlas of AI</cite> (2021), sobre los recursos materiales, la energía y el trabajo humano que hay detrás de la inteligencia artificial</figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote>«Cuando hacemos un pequeño gesto para reducir el carbono, nos enviamos a nosotros mismos el mensaje de que nos importa la emergencia climática.»</blockquote>
+        <figcaption><strong>Mike Berners-Lee</strong>, investigador en huella de carbono, en <cite>The Guardian</cite> (2019)</figcaption>
+      </figure>
+    </section>
+
+    <section id="fuentes" class="seccion">
+      <h2 class="titulo-seccion">Datos con <span class="degradado">fuente.</span></h2>
+      <p class="intro-seccion">Cada factor de emisión viene de una fuente pública, con su enlace y su año. Las citas son traducciones propias.</p>
+      <details class="tarjeta fuentes">
+        <summary>Factores de emisión y fuentes</summary>
+        <ul id="lista-fuentes"></ul>
+      </details>
+    </section>
   </main>
 
   <footer class="pie">
-    <p>Peso de esta página: <strong id="peso">≈ 20 KB</strong> (objetivo: menos de 100 KB).</p>
-    <p>Diseño sostenible: sin imágenes, sin fuentes externas, sin librerías ni rastreadores;
-      tipografía del sistema, un solo CSS y JavaScript mínimo que se ejecuta en tu navegador, sin servidor.</p>
+    <div class="pie-interior">
+      <p>Peso de esta página: <strong id="peso">≈ 35 KB</strong> (objetivo: menos de 100 KB).</p>
+      <p>Diseño sostenible: sin fotos ni vídeos (las ilustraciones son SVG dibujado en el código), sin fuentes externas, sin librerías ni rastreadores. Tipografía del sistema, un solo CSS y JavaScript mínimo que se ejecuta en tu navegador.</p>
+      <p>Trabajo de clase · Grado Superior · <a href="https://github.com/davidgc2008/huella-digital">Código en GitHub</a></p>
+    </div>
   </footer>
 </body>
 </html>
