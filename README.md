@@ -2,6 +2,8 @@
 
 Web estática de una sola página que estima las emisiones de CO₂ del uso digital diario de una persona (streaming, IA, nube, correo y videollamadas) y da consejos para reducirlas. Trabajo de clase (Grado Superior).
 
+**Ver la web:** <https://davidgc2008.github.io/huella-digital/>
+
 ## Problema
 
 El uso de la inteligencia artificial y de la nube crece cada año, pero casi nadie mide su impacto. Internet parece inmaterial, pero detrás de cada vídeo, consulta a un chatbot o foto guardada hay centros de datos, redes y dispositivos que consumen electricidad, y esa electricidad genera emisiones de CO₂.
