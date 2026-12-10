@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calcula una estimación de las emisiones de CO2 de tu uso digital diario: streaming, IA, nube, correo y videollamadas.">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de huella de carbono digital</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Calculadora de huella de carbono digital</h1>
+    <p>Estima el CO₂ que genera tu uso diario de internet y descubre cómo reducirlo.</p>
+  </header>
+
+  <main class="contenedor">
+    <form id="formulario" class="tarjeta" novalidate>
+      <h2>Tu uso digital</h2>
+
+      <div class="campo">
+        <label for="streaming">Streaming de vídeo <span class="unidad">(horas al día)</span></label>
+        <input type="number" id="streaming" name="streaming" min="0" max="12" step="0.5" value="2" inputmode="decimal">
+      </div>
+
+      <div class="campo">
+        <label for="ia">Consultas a IA: chatbots, asistentes <span class="unidad">(consultas al día)</span></label>
+        <input type="number" id="ia" name="ia" min="0" max="200" step="1" value="10" inputmode="numeric">
+      </div>
+
+      <div class="campo">
+        <label for="nube">Almacenamiento en la nube <span class="unidad">(GB en total)</span></label>
+        <input type="number" id="nube" name="nube" min="0" max="2000" step="1" value="100" inputmode="numeric">
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correos enviados <span class="unidad">(correos al día)</span></label>
+        <input type="number" id="correo" name="correo" min="0" max="200" step="1" value="20" inputmode="numeric">
+      </div>
+
+      <div class="campo">
+        <label for="videollamada">Videollamadas <span class="unidad">(horas a la semana)</span></label>
+        <input type="number" id="videollamada" name="videollamada" min="0" max="40" step="0.5" value="3" inputmode="decimal">
+      </div>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    <section id="resultados" class="tarjeta" aria-live="polite" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados</h2>
+      <p class="aviso" role="note"><strong>Los resultados son estimaciones, no mediciones.</strong>
+        Cuando un dato es muy incierto se muestra un rango (mínimo–máximo).</p>
+
+      <div class="cifras">
+        <div class="cifra">
+          <span class="cifra-valor" id="total-dia">–</span>
+          <span class="cifra-texto">g de CO₂ al día</span>
+        </div>
+        <div class="cifra">
+          <span class="cifra-valor" id="total-año">–</span>
+          <span class="cifra-texto">kg de CO₂ al año</span>
+        </div>
+      </div>
+
+      <p id="comparacion" class="comparacion"></p>
+
+      <h3>Desglose por categoría <span class="unidad">(g CO₂ al día)</span></h3>
+      <ul id="desglose" class="desglose"></ul>
+      <p class="leyenda"><span class="muestra muestra-min"></span> mínimo
+        <span class="muestra muestra-max"></span> hasta el máximo</p>
+
+      <h3>Consejos para ti</h3>
+      <ul id="consejos" class="consejos"></ul>
+    </section>
+
+    <details class="tarjeta fuentes">
+      <summary>Factores de emisión y fuentes</summary>
+      <ul id="lista-fuentes"></ul>
+    </details>
+  </main>
+
+  <footer class="pie">
+    <p>Peso de esta página: <strong id="peso">≈ 20 KB</strong> (objetivo: menos de 100 KB).</p>
+    <p>Diseño sostenible: sin imágenes, sin fuentes externas, sin librerías ni rastreadores;
+      tipografía del sistema, un solo CSS y JavaScript mínimo que se ejecuta en tu navegador, sin servidor.</p>
+  </footer>
+</body>
+</html>

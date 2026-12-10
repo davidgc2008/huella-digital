@@ -1,0 +1,165 @@
+/* Mobile first. Tipografía del sistema, sin recursos externos. */
+:root {
+  --fondo: #f6f7f4;
+  --tarjeta: #ffffff;
+  --texto: #1c2321;
+  --suave: #4a5551;
+  --borde: #c9d0cc;
+  --acento: #1d6b45;       /* contraste 6,4:1 sobre blanco */
+  --acento-claro: #a9d8bd;
+  --aviso: #fff4d6;
+  --aviso-borde: #b07d00;
+  --radio: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #121614;
+    --tarjeta: #1b211e;
+    --texto: #e8ece9;
+    --suave: #b4bdb8;
+    --borde: #3a4440;
+    --acento: #6fd39b;
+    --acento-claro: #2f5a43;
+    --aviso: #2d2712;
+    --aviso-borde: #d9a72b;
+  }
+  button { color: #0d1a13; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; }
+h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .6rem; }
+
+a { color: var(--acento); }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+.cabecera, .pie { padding: 1.25rem 1rem; max-width: 70rem; margin: 0 auto; }
+.cabecera p { margin: 0; color: var(--suave); }
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+}
+
+/* Formulario */
+form { display: flex; flex-direction: column; gap: 1rem; }
+.campo { display: flex; flex-direction: column; gap: .3rem; }
+label { font-weight: 600; }
+.unidad { font-weight: 400; color: var(--suave); font-size: .92em; }
+
+input[type="number"] {
+  font: inherit;
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--texto);
+  max-width: 12rem;
+}
+input[aria-invalid="true"] { border-color: #c0392b; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  align-self: flex-start;
+  padding: .6rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+
+/* Resultados */
+#resultados:focus { outline: none; }
+
+.aviso {
+  background: var(--aviso);
+  border-left: 4px solid var(--aviso-borde);
+  padding: .6rem .8rem;
+  margin: 0 0 1rem;
+  border-radius: 4px;
+}
+
+.cifras { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cifra {
+  flex: 1 1 10rem;
+  display: flex;
+  flex-direction: column;
+  padding: .8rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+.cifra-valor { font-size: 1.8rem; font-weight: 700; color: var(--acento); line-height: 1.2; }
+.cifra-texto { color: var(--suave); }
+
+.comparacion { margin: 1rem 0 0; }
+
+.desglose, .consejos { margin: 0; padding: 0; }
+.desglose { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.fila { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.dato { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.barra {
+  position: relative;
+  height: .8rem;
+  background: var(--fondo);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: .2rem;
+}
+.barra span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.tramo-max { background: var(--acento-claro); }
+.tramo-min { background: var(--acento); }
+
+.leyenda { font-size: .9rem; color: var(--suave); display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.muestra { display: inline-block; width: 1rem; height: .7rem; border-radius: 2px; }
+.muestra-min { background: var(--acento); }
+.muestra-max { background: var(--acento-claro); margin-left: .6rem; }
+
+.consejos { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+
+.fuentes summary { cursor: pointer; font-weight: 600; }
+.fuentes ul { padding-left: 1.2rem; font-size: .95rem; display: flex; flex-direction: column; gap: .6rem; }
+.fuentes a { word-break: break-all; }
+
+.pie { color: var(--suave); font-size: .92rem; }
+.pie p { margin: .3rem 0; }
+
+/* Escritorio: formulario y resultados lado a lado */
+@media (min-width: 52rem) {
+  .contenedor { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  #formulario { flex: 1 1 20rem; position: sticky; top: 1rem; }
+  #resultados { flex: 2 1 30rem; }
+  .fuentes { flex: 1 1 100%; }
+  h1 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barra span { transition: width .25s ease; }
+}
